@@ -1,0 +1,713 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile stored per authenticated UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student"]
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "guardianName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "guardianPhone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "phoneVerified": {
+          "type": "boolean"
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "targetAverage": {
+          "type": "number"
+        },
+        "activeCode": {
+          "type": "string",
+          "maxLength": 12,
+          "pattern": "^$|^AG-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$",
+          "description": "Verified access code bound to this student account so Google sign-in remembers their code."
+        },
+        "viewerMode": {
+          "type": "string",
+          "enum": ["student", "guardian"],
+          "description": "Chosen once on first login so the student vs guardian prompt is never repeated."
+        },
+        "activeSessionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique active session token for single-device enforcement; a new login on another device replaces this value."
+        },
+        "activeDeviceId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Persistent browser device identifier associated with the latest login session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Student completion status and personal study note for a Biology lesson.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["biology"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "lessonId", "subjectId", "completed", "note", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Immutable record of a submitted Biology exam attempt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["biology"]
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "score": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["submitted"]
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "examId",
+        "subjectId",
+        "examTitle",
+        "score",
+        "totalPoints",
+        "percentage",
+        "correctCount",
+        "totalQuestions",
+        "durationSeconds",
+        "status",
+        "submittedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Private 1-on-1 conversation metadata between a real student and Professor Ali Ghalib.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "lastSenderRole": {
+          "type": "string",
+          "enum": ["student", "teacher"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "studentName",
+        "lastMessage",
+        "lastSenderRole",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a student's private teacher chat thread.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["student", "teacher"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "senderId",
+        "senderName",
+        "senderRole",
+        "text",
+        "createdAt"
+      ]
+    },
+    "Lecture": {
+      "title": "Lecture",
+      "description": "Teacher-authored Biology lecture published to Firestore.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "chapterNumber": {
+          "type": "number"
+        },
+        "chapterTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pageRange": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "keyPoints": {
+          "type": "array"
+        },
+        "ministerialTip": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "chapterNumber",
+        "chapterTitle",
+        "topic",
+        "pageRange",
+        "summary",
+        "keyPoints",
+        "ministerialTip",
+        "videoUrl",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Teacher-authored Biology exam published to Firestore.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "chapterLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "totalPoints": {
+          "type": "number"
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["يومي", "فصلي", "وزاري شامل"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "questions": {
+          "type": "array"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "chapterLabel",
+        "durationMinutes",
+        "totalPoints",
+        "examType",
+        "description",
+        "questions",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessCode": {
+      "title": "AccessCode",
+      "description": "Teacher-generated student login access code (non-PII verification document).",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^AG-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "used", "revoked"]
+        },
+        "maxUses": {
+          "type": "number",
+          "description": "0 means unlimited uses/devices; 1..500 limits total redemptions."
+        },
+        "usedCount": { "type": "number" },
+        "activatedByDevice": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "activatedStudentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "boundUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUsedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "note",
+        "status",
+        "maxUses",
+        "usedCount",
+        "activatedByDevice",
+        "activatedStudentName",
+        "boundUid",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessCodePrivate": {
+      "title": "AccessCodePrivate",
+      "description": "Admin-only private PII associated with a generated access code.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^AG-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$"
+        },
+        "studentPhone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "guardianName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "guardianPhone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "studentPhone", "guardianName", "guardianPhone", "authorId", "updatedAt"]
+    },
+    "LowScoreNotification": {
+      "title": "LowScoreNotification",
+      "description": "Automatic alert sent to the teacher and parent/guardian when a student scores below 80% on an exam.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "score": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "percentage": { "type": "number" },
+        "type": {
+          "type": "string",
+          "enum": ["low_score"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "readByAdmin": { "type": "boolean" },
+        "readByGuardian": { "type": "boolean" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "studentName",
+        "examId",
+        "examTitle",
+        "score",
+        "totalPoints",
+        "percentage",
+        "type",
+        "message",
+        "readByAdmin",
+        "readByGuardian",
+        "createdAt"
+      ]
+    },
+    "PaperExam": {
+      "title": "PaperExam",
+      "description": "Teacher-authored printed paper exam with model answer rubric for AI grading.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "chapterLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "durationMinutes": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "questionsText": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "modelAnswer": { "type": "string", "minLength": 5, "maxLength": 5000 },
+        "instructions": { "type": "string", "maxLength": 600 },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "chapterLabel",
+        "durationMinutes",
+        "totalPoints",
+        "questionsText",
+        "modelAnswer",
+        "instructions",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaperSubmission": {
+      "title": "PaperSubmission",
+      "description": "Student paper exam submission graded by AI with optional teacher review.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "score": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "percentage": { "type": "number" },
+        "overallFeedback": { "type": "string", "maxLength": 2000 },
+        "strengths": { "type": "string", "maxLength": 1000 },
+        "improvements": { "type": "string", "maxLength": 1000 },
+        "questionGrades": { "type": "array" },
+        "teacherNote": { "type": "string", "maxLength": 600 },
+        "reviewedByTeacher": { "type": "boolean" },
+        "imageFileName": { "type": "string", "maxLength": 160 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "examId",
+        "examTitle",
+        "studentId",
+        "studentName",
+        "score",
+        "totalPoints",
+        "percentage",
+        "overallFeedback",
+        "strengths",
+        "improvements",
+        "questionGrades",
+        "teacherNote",
+        "reviewedByTeacher",
+        "imageFileName",
+        "submittedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile containing email and phone PII."
+    },
+    "/users/{userId}/progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Student's Biology lesson completion flags and personal notes."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Immutable submitted Biology exam results."
+    },
+    "/chatThreads/{studentId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Private student-teacher conversation metadata (no email PII)."
+    },
+    "/chatThreads/{studentId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a private student-teacher conversation."
+    },
+    "/lectures/{lectureId}": {
+      "schema": { "$ref": "#/entities/Lecture" },
+      "description": "Teacher-authored Biology lectures (public read, admin-only write)."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Teacher-authored Biology exams (public read, admin-only write)."
+    },
+    "/accessCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/AccessCode" },
+      "description": "Teacher-generated student login access codes (exact-ID lookup only, admin-only list/create/delete)."
+    },
+    "/accessCodesPrivate/{codeId}": {
+      "schema": { "$ref": "#/entities/AccessCodePrivate" },
+      "description": "Admin-only private phone/guardian PII linked to an access code."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/LowScoreNotification" },
+      "description": "Low-score (< 80%) alerts visible to the teacher and the student's linked guardian view."
+    },
+    "/paperExams/{examId}": {
+      "schema": { "$ref": "#/entities/PaperExam" },
+      "description": "Teacher-created printed paper exams with answer rubric for AI grading."
+    },
+    "/paperSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/PaperSubmission" },
+      "description": "Student paper exam submissions graded by AI and reviewable by teacher."
+    },
+    "/admins/{adminId}": {
+      "schema": "object",
+      "description": "Read-only admin marker collection."
+    }
+  }
+}

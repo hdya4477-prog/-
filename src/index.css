@@ -1,0 +1,486 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Light Indigo Starry Navigation Surface */
+.starry-indigo-bar {
+  background-color: #E0E7FF;
+  background-image:
+    radial-gradient(circle at 12% 30%, rgba(255, 255, 255, 0.9) 1.4px, transparent 1.9px),
+    radial-gradient(circle at 28% 72%, rgba(99, 102, 241, 0.45) 1.3px, transparent 1.8px),
+    radial-gradient(circle at 46% 24%, rgba(255, 255, 255, 0.95) 1.7px, transparent 2.2px),
+    radial-gradient(circle at 64% 68%, rgba(79, 70, 229, 0.35) 1.2px, transparent 1.7px),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.9) 1.6px, transparent 2.1px),
+    radial-gradient(circle at 93% 70%, rgba(99, 102, 241, 0.4) 1.4px, transparent 1.9px),
+    linear-gradient(120deg, #E0E7FF 0%, #C7D2FE 52%, #DDD6FE 100%);
+}
+
+.dark .starry-indigo-bar {
+  background-color: #1E1B4B;
+  background-image:
+    radial-gradient(circle at 12% 30%, rgba(224, 231, 255, 0.85) 1.3px, transparent 1.9px),
+    radial-gradient(circle at 28% 72%, rgba(165, 180, 252, 0.65) 1.1px, transparent 1.7px),
+    radial-gradient(circle at 46% 24%, rgba(255, 255, 255, 0.8) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 64% 68%, rgba(199, 210, 254, 0.6) 1.1px, transparent 1.7px),
+    radial-gradient(circle at 82% 28%, rgba(224, 231, 255, 0.85) 1.4px, transparent 2px),
+    radial-gradient(circle at 93% 70%, rgba(165, 180, 252, 0.6) 1.2px, transparent 1.8px),
+    linear-gradient(120deg, #1E1B4B 0%, #312E81 55%, #2E2A72 100%);
+}
+
+.starry-indigo-pill {
+  background-color: #C7D2FE;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.95) 1.4px, transparent 2px),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.85) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 62% 22%, rgba(99, 102, 241, 0.4) 1px, transparent 1.6px),
+    linear-gradient(135deg, #DDE6FF 0%, #C7D2FE 60%, #D8D4FE 100%);
+}
+
+.dark .starry-indigo-pill {
+  background-color: #312E81;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.9) 1.3px, transparent 2px),
+    radial-gradient(circle at 82% 72%, rgba(224, 231, 255, 0.75) 1.1px, transparent 1.7px),
+    linear-gradient(135deg, #3730A3 0%, #312E81 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Strong Kinetic Animations: Entrance Splash + Student Level Telemetry */
+@keyframes drawStroke {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.15;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes popCenter {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes riseFade {
+  0% {
+    transform: translateY(18px) scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes starBurst {
+  0% {
+    transform: scale(0) rotate(-35deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.3) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lineDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes areaFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawStroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-delay-1 { animation-delay: 0.05s; }
+.splash-delay-2 { animation-delay: 0.25s; }
+.splash-delay-3 { animation-delay: 0.50s; }
+.splash-delay-4 { animation-delay: 0.72s; }
+
+.splash-pop {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  animation: popCenter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.splash-orbit {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: orbitSpin 11s linear infinite;
+}
+
+.splash-star-pop {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  animation: starBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-pulse-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulseRing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.splash-rise {
+  opacity: 0;
+  animation: riseFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
+}
+
+.splash-progress-bar {
+  transform-origin: right center;
+  animation: splashProgress 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-card-enter {
+  animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-line-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lineDraw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.anim-area-fade {
+  opacity: 0;
+  animation: areaFade 0.9s ease 0.45s forwards;
+}
+
+.anim-bar-grow {
+  transform-origin: right center;
+  animation: barGrow 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Per-tab smooth entrance animation (backwards fill clears transform after finish so position:fixed modals work cleanly) */
+@keyframes tabPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Welcome typing cursor */
+@keyframes welcomeCaret {
+  0%, 48% { opacity: 1; }
+  52%, 100% { opacity: 0; }
+}
+
+.welcome-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  vertical-align: -0.14em;
+  margin-right: 4px;
+  border-radius: 2px;
+  background-color: currentColor;
+  animation: welcomeCaret 0.72s step-end infinite;
+}
+
+@keyframes bioFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-14px) translateX(6px);
+    opacity: 0.9;
+  }
+}
+
+.bio-float {
+  animation: bioFloat 3.8s ease-in-out infinite;
+}
+
+/* 2D Biology Animations: Crisp, jitter-free Cilia, Flagella, Organelles, ATP, Cyclosis */
+@keyframes ciliumWave {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes ciliumWaveAlt {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes flagellumWhip {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes organellePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes vacuoleBeat {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.88;
+  }
+}
+
+@keyframes cytoplasmDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  33% {
+    transform: translate3d(2px, -1.5px, 0);
+  }
+  66% {
+    transform: translate3d(-1.5px, 1.5px, 0);
+  }
+}
+
+@keyframes bioSwim {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  25% {
+    transform: translate3d(-2.5px, -1.5px, 0);
+  }
+  50% {
+    transform: translate3d(0px, 1.5px, 0);
+  }
+  75% {
+    transform: translate3d(2.5px, -1.5px, 0);
+  }
+}
+
+@keyframes bioDashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bioGlowPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bioCyclosis {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bio-cilium {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ciliumWave calc(1.25s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-cilium-alt {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ciliumWaveAlt calc(1.25s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-flagellum {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: flagellumWhip calc(1.2s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-flagellum-left {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: flagellumWhip calc(1.2s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: organellePulse calc(2.6s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-vacuole {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vacuoleBeat calc(2.8s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cytoplasmDrift calc(3.8s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-swim {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: bioSwim calc(4.2s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-flow {
+  animation: bioDashFlow calc(1.6s / var(--bio-speed, 1)) linear infinite;
+}
+
+.bio-glow {
+  animation: bioGlowPulse calc(1.9s / var(--bio-speed, 1)) ease-in-out infinite;
+}
+
+.bio-cyclosis {
+  transform-box: view-box;
+  transform-origin: 200px 132px;
+  animation: bioCyclosis calc(18s / var(--bio-speed, 1)) linear infinite;
+}
+
+.bio-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
